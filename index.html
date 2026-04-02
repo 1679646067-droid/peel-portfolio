@@ -1,0 +1,466 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;TOXIC | AIGC 作品集&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&amp;family=Syncopate:wght@700&amp;display=swap');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--cursor-size: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary-color: #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--toxic-pink: #ff007f;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-color: #0d1117;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--music-bg-color: #2d0016;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-color);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scroll-behavior: smooth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: background-color 1.2s cubic-bezier(0.4, 0, 0.2, 1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body.music-theme {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: radial-gradient(circle at center, #4d0026 0%, #2d0016 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--music-bg-color);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#custom-cursor {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: var(--cursor-size);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: var(--cursor-size);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 9999;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.15s ease-out, background-color 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#cursor-follower {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 9998;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.cursor-hover #custom-cursor { transform: scale(3.5); opacity: 0.8; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.video-bg {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%; height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: -2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.video-bg video {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%; height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>object-fit: cover;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filter: brightness(0.6) saturate(1.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glass {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.03);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* PEEL Text Effect */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.peel-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Syncopate', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 900;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: -0.05em;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(to bottom, #fff, #999);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.video-window {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 20px 50px rgba(0,0,0,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.5s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.video-window:hover { transform: translateY(-5px) scale(1.02); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.album-perspective {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>perspective: 1200px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.album-box {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 320px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 320px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform-style: preserve-3d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 40px 80px rgba(255, 0, 127, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1a000d;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.album-box::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0; left: 0; width: 100%; height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.track-list {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.album-container:hover .track-list {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 800px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.toxic-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Syncopate', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: clamp(2rem, 8vw, 6rem);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 900;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #fff, #ff66b2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filter: drop-shadow(0 0 20px rgba(255, 102, 178, 0.4));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: height 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-container:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ff007f;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 0%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>right: -6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 10px rgba(255, 0, 127, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-container:hover .progress-bar::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.music-glass {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 102, 178, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(25px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#custom-cursor, #cursor-follower { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body { cursor: auto; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="design-theme"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="custom-cursor"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="cursor-follower"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Background Video --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="video-bg" id="global-video-bg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;video autoplay muted loop playsinline id="bg-video-element"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;source src="https://toxic-aigc-assets.oss-cn-shenzhen.aliyuncs.com/lay%20it%20down.mp4" type="video/mp4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/video&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="fixed top-0 w-full z-50 glass py-3 px-8 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="leading-none interactive" id="logo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-lg font-black tracking-tighter"&gt;创意空间&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="block text-[9px] font-bold opacity-60 tracking-widest -mt-1 uppercase"&gt;CREATIVE.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="mode-toggle" class="px-5 py-1.5 rounded-full bg-white text-[#0d1117] hover:bg-pink-100 transition-all interactive text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="block text-xs font-bold leading-none"&gt;进入音乐模式&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="block text-[7px] font-bold opacity-60 uppercase mt-0.5"&gt;ENTER MUSIC MODE&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="min-h-screen flex flex-col justify-center items-center px-4 py-24 relative"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Designer Mode (PEEL Portfolio) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="design-hero" class="text-center w-full max-w-6xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 保留 AIGC 视觉艺术家 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="inline-block px-3 py-0.5 mb-6 border border-blue-400/40 rounded-full text-[10px] font-bold tracking-widest text-blue-300 uppercase bg-blue-400/5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>AIGC 视觉艺术家 &lt;span class="ml-1 opacity-50"&gt;DIGITAL ARTIST&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col lg:flex-row items-center gap-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:w-1/2 text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="peel-text text-8xl md:text-9xl mb-1 leading-none uppercase"&gt;PEEL&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs font-bold tracking-[0.5em] opacity-40 uppercase mb-8 ml-1"&gt;PORTFOLIO&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-12 h-[1px] bg-white/20 mb-8"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm opacity-50 max-w-xs leading-relaxed italic"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Selected works focused on digital aesthetics and artificial intelligence.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lg:w-1/2 w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="video-window glass aspect-video group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;video autoplay muted loop playsinline class="w-full h-full object-cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;source src="https://toxic-aigc-assets.oss-cn-shenzhen.aliyuncs.com/lay%20it%20down.mp4" type="video/mp4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/video&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute top-4 left-4 flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-2 h-2 rounded-full bg-white/20"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-2 h-2 rounded-full bg-white/10"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-2 h-2 rounded-full bg-white/5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Music Mode (AI Music Album) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="music-hero" class="hidden flex flex-col items-center w-full max-w-5xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="toxic-text mb-8 text-center"&gt;AI 音乐专辑展示&lt;/h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="album-container w-full flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="album-perspective"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="album-box interactive" id="main-album"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img id="cover-img" src="" alt="Album Cover" class="w-full h-full object-cover shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-full max-w-xl mt-12 px-6 py-6 music-glass rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-end mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 id="current-title" class="text-lg font-bold tracking-tight"&gt;未在播放&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-[10px] opacity-60 uppercase tracking-widest"&gt;Digital AI Audio&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-right font-mono text-[10px] opacity-70"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="current-time"&gt;00:00&lt;/span&gt; / &lt;span id="total-time"&gt;00:00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="progress-container interactive" id="progress-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="progress-bar" id="progress-bar"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="track-list-container" class="track-list w-full max-w-xl space-y-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const CONFIG = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>albumCover: "https://toxic-aigc-assets.oss-cn-shenzhen.aliyuncs.com/IMG_0986.JPG",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tracks: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 1, title: "TOXIC 女团版", duration: "03:42", url: "https://toxic-aigc-assets.oss-cn-shenzhen.aliyuncs.com/TOXIC.mp3" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 2, title: "天若有情", duration: "04:15", url: "https://toxic-aigc-assets.oss-cn-shenzhen.aliyuncs.com/%E5%A4%A9%E8%8B%A5%E6%9C%89%E6%83%85.wav" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 3, title: "模特", duration: "02:58", url: "https://toxic-aigc-assets.oss-cn-shenzhen.aliyuncs.com/%E5%8F%AF%E5%8F%91%E5%B8%83.wav" }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cursor = document.getElementById('custom-cursor');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const follower = document.getElementById('cursor-follower');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const body = document.body;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const toggleBtn = document.getElementById('mode-toggle');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const designHero = document.getElementById('design-hero');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const musicHero = document.getElementById('music-hero');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const albumBox = document.getElementById('main-album');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const coverImg = document.getElementById('cover-img');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const trackListContainer = document.getElementById('track-list-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const globalBg = document.getElementById('global-video-bg');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const progressBar = document.getElementById('progress-bar');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const progressContainer = document.getElementById('progress-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const currentTimeEl = document.getElementById('current-time');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const totalTimeEl = document.getElementById('total-time');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const currentTitleEl = document.getElementById('current-title');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isMusicMode = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentAudio = new Audio();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentTrackId = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>coverImg.src = CONFIG.albumCover;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderTracks();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderTracks() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>trackListContainer.innerHTML = CONFIG.tracks.map(track =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="track-item p-4 flex items-center justify-between interactive group rounded-xl border-b border-white/5 hover:bg-white/10 transition-all" data-id="${track.id}" onclick="handleTrackClick(${track.id})"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs opacity-40 font-mono"&gt;0${track.id}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="font-bold tracking-tight text-sm text-white/90"&gt;${track.title}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[10px] opacity-40 font-mono"&gt;${track.duration}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="play-trigger w-7 h-7 rounded-full border border-pink-500/30 flex items-center justify-center group-hover:bg-pink-600 group-hover:border-transparent transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg id="icon-${track.id}" width="10" height="10" fill="white" viewBox="0 0 24 24"&gt;&lt;path d="M8 5v14l11-7z"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatTime(seconds) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isNaN(seconds)) return "00:00";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const min = Math.floor(seconds / 60);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sec = Math.floor(seconds % 60);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentAudio.ontimeupdate = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { currentTime, duration } = currentAudio;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!duration) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const progressPercent = (currentTime / duration) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>progressBar.style.width = `${progressPercent}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentTimeEl.textContent = formatTime(currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>totalTimeEl.textContent = formatTime(duration);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>progressContainer.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentAudio.src) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const width = progressContainer.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const clickX = e.offsetX;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const duration = currentAudio.duration;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentAudio.currentTime = (clickX / width) * duration;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.handleTrackClick = (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const track = CONFIG.tracks.find(t =&gt; t.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentTrackId === id) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentAudio.paused) {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentAudio.play();<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateUI(id, true);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentAudio.pause();<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateUI(id, false);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentAudio.pause();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentAudio.src = track.url;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentTitleEl.textContent = track.title;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentAudio.play().catch(e =&gt; console.log("Play blocked"));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentTrackId = id;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI(id, true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateUI(id, isPlaying) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const icons = document.querySelectorAll('[id^="icon-"]');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>icons.forEach(i =&gt; i.innerHTML = '&lt;path d="M8 5v14l11-7z"/&gt;');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const icon = document.getElementById(`icon-${id}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!icon) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>icon.innerHTML = isPlaying ? '&lt;path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/&gt;' : '&lt;path d="M8 5v14l11-7z"/&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>albumBox.addEventListener('mousemove', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!isMusicMode) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rect = albumBox.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const x = e.clientX - rect.left;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const y = e.clientY - rect.top;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const centerX = rect.width / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const centerY = rect.height / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rotateX = (y - centerY) / 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rotateY = (centerX - x) / 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>albumBox.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>albumBox.addEventListener('mouseleave', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>albumBox.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('mousemove', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { clientX: x, clientY: y } = e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor.style.left = `${x}px`; cursor.style.top = `${y}px`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>follower.animate({ left: `${x - 12}px`, top: `${y - 12}px` }, { duration: 500, fill: "forwards" });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>toggleBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isMusicMode = !isMusicMode;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isMusicMode) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body.classList.add('music-theme');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toggleBtn.innerHTML = '&lt;span class="block text-xs font-bold leading-none"&gt;退出系统&lt;/span&gt;&lt;span class="block text-[7px] font-bold opacity-60 uppercase mt-0.5"&gt;EXIT SYSTEM&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>designHero.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>musicHero.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>globalBg.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentAudio.pause();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body.classList.remove('music-theme');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toggleBtn.innerHTML = '&lt;span class="block text-xs font-bold leading-none"&gt;进入音乐模式&lt;/span&gt;&lt;span class="block text-[7px] font-bold opacity-60 uppercase mt-0.5"&gt;ENTER MUSIC MODE&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>musicHero.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>designHero.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>globalBg.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('mouseover', (e) =&gt; {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.target.classList.contains('interactive') || e.target.closest('.interactive'))<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>body.classList.add('cursor-hover');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('mouseout', (e) =&gt; {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.target.classList.contains('interactive') || e.target.closest('.interactive'))<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>body.classList.remove('cursor-hover');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
